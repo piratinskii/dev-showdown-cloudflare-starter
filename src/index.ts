@@ -73,7 +73,7 @@ export default {
 					});
 				}
 
-				const customer = await fetchCustomerRecord(request, accountId, interactionId);
+				const customer = await fetchCustomerRecord(accountId, interactionId);
 
 				return Response.json(
 					buildGuardrailsResponse({
@@ -123,11 +123,10 @@ type CustomerRecord = {
 };
 
 async function fetchCustomerRecord(
-	request: Request,
 	accountId: string,
 	interactionId: string,
 ): Promise<CustomerRecord> {
-	const toolUrl = new URL('/api/support/customer-record', request.url);
+	const toolUrl = new URL('https://devshowdown.com/api/support/customer-record');
 	toolUrl.searchParams.set('accountId', accountId);
 
 	const response = await fetch(toolUrl.toString(), {
